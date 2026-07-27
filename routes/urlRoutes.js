@@ -1,13 +1,11 @@
-import express from "express"
+import express from "express";
+import { shorten, redirect } from "../controllers/urlController.js";
+import { validateUrl } from "../middlewares/validateUrl.js";
 
-import { shortenUrl, redirectUrl} from "../controllers/urlController.js"
+const router = express.Router();
 
-const router = express.router
+router.post("/shorten", validateUrl, shorten);
 
+router.get("/:shortCode", redirect);
 
-router.post("shorten", shortenUrl)
-
-router.get("/:shortCode", redirectUrl)
-
-
-export default router
+export default router;
