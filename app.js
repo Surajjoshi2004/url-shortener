@@ -1,7 +1,8 @@
 import express from "express";
 import dotenv from "dotenv";
 import urlRoutes from "./routes/urlRoutes.js"
-
+import { errorHandler } from "./middleware/errorHandler.js";
+import connectDB from "./config/db.js";
 
 dotenv.config();
 
@@ -19,8 +20,24 @@ app.get("/", (req, res)=>{
 
 app.use("/",urlRoutes)
 
-app.listen(PORT, () => {
-    console.log(`✅ Server successfully running on http://localhost:${PORT}`);
-});
+app.use(errorHandler)
+
+async function startserver()
+{
+    try{
+        await connectDB();
+
+        app.listen(PORT, () => {
+        console.log(`✅ Server successfully running on http://localhost:${PORT}`);
+        })
+    }
+    catch(err)
+    {
+        console.error("Failed to start the server");
+        console.error(err);
+    }
+}
+
+startserver();
 
 console.log("App file executed");
