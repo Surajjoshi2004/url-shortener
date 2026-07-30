@@ -1,19 +1,17 @@
 import mongoose from "mongoose";
 
+import dotenv from "dotenv";
+
+dotenv.config();
+
 async function connectDB()
 {
-    try{
-        await mongoose.connect("mongodb://127.0.0.1")
+    
+        await mongoose.connect("process.env.PORT");
 
         console.log("Mongoose connected Successfully")
-    }
 
-    catch(err)
-    {
-        console.log("Error connecting to database")
-        console.error(err);
-        process.exit(1);
-    }
+
 }
 
 

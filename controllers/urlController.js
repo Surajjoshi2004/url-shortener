@@ -1,4 +1,4 @@
-import { createShortUrl, findUrlByShortCode } from "../services/urlService.js";
+import { createShortUrl, getAndIcrementClicks, getAnalyticsByShortCode } from "../services/urlService.js";
 
 export async function shorten(req, res) {
     try {
@@ -31,7 +31,7 @@ export async function redirect(req, res) {
     try {
         const { shortCode } = req.params;
 
-        const foundUrl = await findUrlByShortCode(shortCode);
+        const foundUrl = await getAndIcrementClicks(shortCode);
 
         if (!foundUrl) {
             return res.status(404).json({
@@ -47,5 +47,30 @@ export async function redirect(req, res) {
         return res.status(500).json({
             message: "Internal Server Error"
         });
+    }
+}
+
+export async function getAnalytics(req,res,next)
+{
+    try{
+
+        const {shortCode} = req.params
+        const url = await getAnalyticsByShortCode(shortCode)
+
+        if(!url)
+        {
+            return res.status(404).json({
+                message: "url not found"
+            })
+        }
+
+        return res.status(200).json(url)
+
+
+    }
+    catch(err)
+    {
+
+        next(err)
     }
 }

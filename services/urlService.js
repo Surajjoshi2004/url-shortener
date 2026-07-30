@@ -1,23 +1,21 @@
-import fs from "fs/promises";
+import Url from "../models/url.js"
 import { nanoid } from "nanoid";
 
 export async function getAllUrls() {
-    const text = await fs.readFile("urls.json", "utf-8");
-
-    return text.trim() === "" ? [] : JSON.parse(text);
+    return Url.find();  //gives all the urls
 }
 
-export async function saveAllUrls(urls) {
-    await fs.writeFile(
-        "urls.json",
-        JSON.stringify(urls, null, 2)
-    );
-}
+//we don't need to save any file
+// export async function saveAllUrls(urls) {
+//     await fs.writeFile(
+//         "urls.json",
+//         JSON.stringify(urls, null, 2)
+//     );
+// }
 
 export async function createShortUrl(url) {
-    const urls = await getAllUrls();
-
-    const check = urls.find(item => item.url === url);
+   
+    const check  = await Url.findOne({url})  //compares and gives the output
 
     if (check) {
         return {
@@ -33,18 +31,34 @@ export async function createShortUrl(url) {
         url
     };
 
-    urls.push(newUrl);
-
-    await saveAllUrls(urls);
-
+    
     return {
         alreadyExists: false,
         data: newUrl
     };
 }
 
-export async function findUrlByShortCode(shortCode) {
-    const urls = await getAllUrls();
+export async function getAndIcrementClicks(shortCode) {
 
-    return urls.find(item => item.shortCode === shortCode) || null;
+    // const urls = await getAllUrls();
+    // return urls.find(item => item.shortCode === shortCode) || null;
+
+    return Url.findOneAndUpdate(
+        {shortCode},
+        {
+            $inc:{
+                clicks :1
+            }
+        },
+        {
+            new : true  //telling what should mongoose show like if not 
+                        //not new by default shows old value else shows 
+                        //new value
+        }
+
+    )
+}
+
+export async function getAnalyticsByShortCode(shortCode){
+            return Url.findOne({shortCode})
 }
