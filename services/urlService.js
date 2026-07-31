@@ -60,5 +60,5 @@ export async function getAndIcrementClicks(shortCode) {
 }
 
 export async function getAnalyticsByShortCode(shortCode){
-            return Url.findOne({shortCode})
+            return Url.findOne({shortCode}).select("shortCode url clicks createdAt")
 }

@@ -23,6 +23,8 @@ const UrlSchema = new mongoose.Schema({
 })
 
 
+
+
 const Url = mongoose.model( "Url", urlSchema);
 
 export default Url;
