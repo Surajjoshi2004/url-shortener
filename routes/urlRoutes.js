@@ -1,10 +1,11 @@
 import express from "express";
 import { shorten, redirect, getAnalytics } from "../controllers/urlController.js";
 import { validateUrl } from "../middlewares/validateUrl.js";
+import { protect } from "../middlewares/authMiddleware.js";
 
 const router = express.Router();
 
-router.post("/shorten", validateUrl, shorten);
+router.post("/shorten",protect,  validateUrl, shorten);
 
 router.get("/:shortCode", redirect);
 

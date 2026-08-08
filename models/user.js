@@ -21,6 +21,7 @@ const UserSchema = new mongoose.Schema(
     password: {
         type: String, 
         required: true,
+        select: false,
     }, 
 },
     {
@@ -31,4 +32,7 @@ const UserSchema = new mongoose.Schema(
 const User = mongoose.model("User", userSchema);
 
 export default User;
+
+
+
 
