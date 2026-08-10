@@ -4,7 +4,7 @@ export async function shorten(req, res) {
     try {
         const { url } = req.body;
 
-        const result = await createShortUrl(url);
+        const result = await createShortUrl(url,req.user._id);
 
         if (result.alreadyExists) {
             return res.status(200).json({
@@ -55,7 +55,9 @@ export async function getAnalytics(req,res,next)
     try{
 
         const {shortCode} = req.params
-        const url = await getAnalyticsByShortCode(shortCode)
+        const url = await getAnalyticsByShortCode(shortCode,
+            req.user_.id
+        )
 
         if(!url)
         {
@@ -64,7 +66,9 @@ export async function getAnalytics(req,res,next)
             })
         }
 
-        return res.status(200).json(url)
+        return res.status(200).json({message: "Analytics fetched successfully",
+            data: url
+        })
 
 
     }
