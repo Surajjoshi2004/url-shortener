@@ -117,7 +117,7 @@ export async function updateUrl(shortCode, userId, newUrl)
 {
     const updatedUrl = await Url.findOneAndUpdate({
         shortCode, 
-        user: userId
+        userId
     },
     {
         $set: {
@@ -133,5 +133,5 @@ export async function updateUrl(shortCode, userId, newUrl)
         await cacheUrl(shortCode, newUrl)
     }
 
-    return updatedurl
+    return updatedUrl;
 }

@@ -1,5 +1,5 @@
 import express from "express";
-import { shorten, redirect, getAnalytics } from "../controllers/urlController.js";
+import { shorten, redirect, getAnalytics,update } from "../controllers/urlController.js";
 import { validateUrl } from "../middlewares/validateUrl.js";
 import { protect } from "../middlewares/authMiddleware.js";
 

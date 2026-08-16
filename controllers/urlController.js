@@ -85,7 +85,7 @@ export async function update(req, res ,next)
 
         const updatedUrl  = await updateUrl(
             shortCode, 
-            req.user_id, 
+            req.user._id, 
             url 
         );
 
