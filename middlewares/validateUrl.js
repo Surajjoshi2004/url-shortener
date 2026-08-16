@@ -1,5 +1,5 @@
-import validator from "validator"
-import { success } from "zod";
+
+import { z } from "zod"
 
 const urlSchema = z.object({
     url: z.string().url("Please enter valid url")
@@ -10,7 +10,7 @@ export function validateUrl(req,res,next)
 {
     const result = urlSchema.safeParse(req.body);
 
-    if(!result.sucess)
+    if(!result.success)
     {
         return res.status(400).json({
             success:false,
@@ -18,7 +18,7 @@ export function validateUrl(req,res,next)
         });
     }
 
-    result.body = result.data
+    req.body = result.data
     next()
 }
 // export function validateUrl(req, res ,next)

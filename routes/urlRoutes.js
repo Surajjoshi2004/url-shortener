@@ -9,6 +9,8 @@ router.post("/shorten",protect,  validateUrl, shorten);
 
 router.get("/:shortCode", redirect);
 
-router.get("/analytics/:shortCode",getAnalytics);
+router.get("/analytics/:shortCode", protect, getAnalytics);
+
+router.patch("/:shortCode", protect,validateUrl,update)
 
 export default router;

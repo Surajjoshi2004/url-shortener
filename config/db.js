@@ -7,7 +7,7 @@ dotenv.config();
 async function connectDB()
 {
     
-        await mongoose.connect("process.env.PORT");
+        await mongoose.connect(process.env.MONGODB_URI);
 
         console.log("Mongoose connected Successfully")
 

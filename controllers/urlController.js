@@ -1,4 +1,4 @@
-import { createShortUrl, getAndIcrementClicks, getAnalyticsByShortCode } from "../services/urlService.js";
+import { createShortUrl, getAndIcrementClicks, getAnalyticsByShortCode,updateUrl } from "../services/urlService.js";
 
 export async function shorten(req, res) {
     try {
@@ -55,9 +55,7 @@ export async function getAnalytics(req,res,next)
     try{
 
         const {shortCode} = req.params
-        const url = await getAnalyticsByShortCode(shortCode,
-            req.user_.id
-        )
+        const url = await getAnalyticsByShortCode(shortCode);
 
         if(!url)
         {
@@ -76,5 +74,37 @@ export async function getAnalytics(req,res,next)
     {
 
         next(err)
+    }
+}
+
+export async function update(req, res ,next)
+{
+    try {
+        const {shortCode} = req.params;
+        const {url} = req.body;
+
+        const updatedUrl  = await updateUrl(
+            shortCode, 
+            req.user_id, 
+            url 
+        );
+
+        if(!updatedUrl)
+        {
+            return res.status(404).json({
+                message: "URL not found"
+            })
+        }
+
+
+        return res.status(200).json({
+            messgage: "URL updated successfully",
+            data: updatedUrl
+        })
+    }
+
+    catch(err)
+    {
+        next(err);
     }
 }

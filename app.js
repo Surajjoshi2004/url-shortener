@@ -1,7 +1,8 @@
 import express from "express";
 import dotenv from "dotenv";
 import urlRoutes from "./routes/urlRoutes.js"
-import { errorHandler } from "./middleware/errorHandler.js";
+import authRoutes from "./routes/authRoutes.js"
+import { errorHandler } from "./middlewares/errorHandler.js";
 import connectDB from "./config/db.js";
 
 dotenv.config();
@@ -19,6 +20,8 @@ app.get("/", (req, res)=>{
 })
 
 app.use("/",urlRoutes)
+
+app.use("/",authRoutes)
 
 app.use(errorHandler)
 

@@ -2,7 +2,11 @@ import mongoose from "mongoose";
 
 const UrlSchema = new mongoose.Schema({
 
-    
+    userId : {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User",
+        required: true
+    },
     shortCode : {
         type: String, 
         required: true,
@@ -25,6 +29,6 @@ const UrlSchema = new mongoose.Schema({
 
 
 
-const Url = mongoose.model( "Url", urlSchema);
+const Url = mongoose.model( "Url", UrlSchema);
 
 export default Url;
